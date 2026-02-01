@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zahtjev za Godišnji Odmor - Sartorius Croatia</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: #1e3c72;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .logo p {
+            color: #666;
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+        
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        select, input[type="date"], textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        select:focus, input[type="date"]:focus, textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+        
+        .date-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .date-row .form-group {
+            flex: 1;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1e3c72;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .info-box strong {
+            color: #333;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        #calculatedDays {
+            background: #e8f5e9;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            color: #2e7d32;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        #calculatedDays.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>🏢 SARTORIUS CROATIA</h1>
+            <p>Sustav upravljanja godišnjim odmorom</p>
+        </div>
+        
+        <h2>📅 Zahtjev za Godišnji Odmor</h2>
+        
+        <div class="info-box">
+            <strong>ℹ️ Napomena:</strong><br>
+            Stari godišnji odmor (SG) mora se iskoristiti do <strong>30.06.2026.</strong><br>
+            Zahtjev će pregledati Branimir i proslijediti na odobrenje.
+        </div>
+        
+        <form id="goForm" onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label class="required">Ime i prezime</label>
+                <select id="employee" required>
+                    <option value="">-- Odaberite --</option>
+                    <option value="Ana Cvetkovic">Ana Cvetković</option>
+                    <option value="Anđelko Levak">Anđelko Levak</option>
+                    <option value="Anica Granić">Anica Granić</option>
+                    <option value="Antonela Granić">Antonela Granić</option>
+                    <option value="Antonija Borovčak">Antonija Borovčak</option>
+                    <option value="Antonio Granić">Antonio Granić</option>
+                    <option value="Danijela Lulić">Danijela Lulić</option>
+                    <option value="Dragica Ribić">Dragica Ribić</option>
+                    <option value="Emma Šprem">Emma Šprem</option>
+                    <option value="Igor Peternac">Igor Peternac</option>
+                    <option value="Ivan Rogina">Ivan Rogina</option>
+                    <option value="Ivica Granić">Ivica Granić</option>
+                    <option value="Josipa Smoljo Marušić">Josipa Smoljo Marušić</option>
+                    <option value="Juraj Tuđa">Juraj Tuđa</option>
+                    <option value="Kristijan Pavlić Tumpa">Kristijan Pavlić Tumpa</option>
+                    <option value="Krunoslav Vujec">Krunoslav Vujec</option>
+                    <option value="Matija Rudnik">Matija Rudnik</option>
+                    <option value="Max Ružić">Max Ružić</option>
+                    <option value="Mirjana Bajić">Mirjana Bajić</option>
+                    <option value="Nikola Jurina">Nikola Jurina</option>
+                    <option value="Štefica Ružić">Štefica Ružić</option>
+                    <option value="Tihana Ožbolt">Tihana Ožbolt</option>
+                    <option value="Tomislav Barbarić">Tomislav Barbarić</option>
+                    <option value="Tomislav Koreni">Tomislav Koreni</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="required">Vrsta godišnjeg odmora</label>
+                <select id="leaveType" required>
+                    <option value="G">Godišnji odmor (novi)</option>
+                    <option value="SG">Stari godišnji odmor (do 30.06.)</option>
+                </select>
+            </div>
+            
+            <div class="date-row">
+                <div class="form-group">
+                    <label class="required">Datum od</label>
+                    <input type="date" id="startDate" required onchange="calculateDays()">
+                </div>
+                <div class="form-group">
+                    <label class="required">Datum do</label>
+                    <input type="date" id="endDate" required onchange="calculateDays()">
+                </div>
+            </div>
+            
+            <div id="calculatedDays"></div>
+            
+            <div class="form-group">
+                <label>Napomena (opcionalno)</label>
+                <textarea id="note" placeholder="Dodatne informacije..."></textarea>
+            </div>
+            
+            <button type="submit">📨 Pošalji zahtjev</button>
+        </form>
+        
+        <div class="footer">
+            🛡️ Branimir AI Assistant | Sartorius Croatia d.o.o.
+        </div>
+    </div>
+
+    <script>
+        // Set min date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').min = today;
+        document.getElementById('endDate').min = today;
+
+        function calculateDays() {
+            const start = new Date(document.getElementById('startDate').value);
+            const end = new Date(document.getElementById('endDate').value);
+            const display = document.getElementById('calculatedDays');
+            
+            if (start && end && end >= start) {
+                let days = 0;
+                let current = new Date(start);
+                while (current <= end) {
+                    if (current.getDay() !== 0 && current.getDay() !== 6) {
+                        days++;
+                    }
+                    current.setDate(current.getDate() + 1);
+                }
+                display.textContent = `📊 Radnih dana: ${days}`;
+                display.classList.add('show');
+            } else {
+                display.classList.remove('show');
+            }
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            
+            const employee = document.getElementById('employee').value;
+            const leaveType = document.getElementById('leaveType');
+            const leaveTypeName = leaveType.options[leaveType.selectedIndex].text;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const note = document.getElementById('note').value;
+            
+            // Calculate days
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            let days = 0;
+            let current = new Date(start);
+            while (current <= end) {
+                if (current.getDay() !== 0 && current.getDay() !== 6) days++;
+                current.setDate(current.getDate() + 1);
+            }
+            
+            // Format dates for display
+            const formatDate = (d) => new Date(d).toLocaleDateString('hr-HR');
+            
+            const subject = `[GO ZAHTJEV] ${employee} - ${formatDate(startDate)} do ${formatDate(endDate)}`;
+            
+            const body = `ZAHTJEV ZA GODIŠNJI ODMOR
+================================
+
+Djelatnik: ${employee}
+Vrsta: ${leaveTypeName}
+Period: ${formatDate(startDate)} - ${formatDate(endDate)}
+Broj radnih dana: ${days}
+
+${note ? 'Napomena: ' + note : ''}
+
+================================
+Poslano putem GO sustava
+Datum slanja: ${new Date().toLocaleString('hr-HR')}`;
+
+            // Open mailto
+            const mailtoLink = `mailto:branimir@sartorius.hr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+            
+            // Show confirmation
+            setTimeout(() => {
+                alert('✅ Zahtjev je pripremljen!\n\nOtvorit će se vaš email program.\nKliknite "Pošalji" da biste poslali zahtjev.');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
